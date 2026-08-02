@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EDIT THESE 5 THINGS BEFORE YOU PUBLISH  (search for "EDIT:")
+       1. YOUR-USERNAME   → your GitHub username
+       2. EMAIL-HERE      → the email you want recruiters to use
+       3. the <title> and <meta description> below
+       4. project repo links (href="#") → real repo URLs once they exist
+       5. the availability line in the status bar
+     ═══════════════════════════════════════════════════════════════ -->
+
+<title>Pouyan Khosravi — SOC Analyst &amp; Detection Engineering</title>
+<meta name="description" content="Junior SOC analyst based in Strasbourg. Detection engineering, Wazuh SIEM, Active Directory attack detection, Sigma rules.">
+<meta name="author" content="Pouyan Khosravi">
+
+<!-- Social preview -->
+<meta property="og:title" content="Pouyan Khosravi — SOC Analyst &amp; Detection Engineering">
+<meta property="og:description" content="Junior SOC analyst based in Strasbourg. Wazuh SIEM, Active Directory attack detection, Sigma rules.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0D1522;
+  --panel:#141E2E;
+  --panel-2:#182437;
+  --line:#26344A;
+  --paper:#E9ECF2;
+  --muted:#8493A9;
+  --amber:#E9A13B;
+  --vermilion:#DE5B4C;
+  --teal:#56A9A0;
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --maxw:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:inherit}
+
+/* ─── status strip ─────────────────────────────────────────── */
+.statusbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,21,34,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.statusbar__in{
+  max-width:var(--maxw);margin:0 auto;padding:9px 24px;
+  display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);display:inline-block;
+  margin-right:7px;vertical-align:middle;
+  box-shadow:0 0 0 0 rgba(86,169,160,.6);
+  animation:pulse 2.6s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(86,169,160,.5)}
+  70%{box-shadow:0 0 0 7px rgba(86,169,160,0)}
+  100%{box-shadow:0 0 0 0 rgba(86,169,160,0)}
+}
+.statusbar__spacer{margin-left:auto}
+.statusbar__hide{display:none}
+@media(min-width:760px){.statusbar__hide{display:inline}}
+
+/* ─── layout ───────────────────────────────────────────────── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.band{padding:86px 0;border-bottom:1px solid var(--line)}
+.band:last-of-type{border-bottom:none}
+
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--amber);
+  display:flex;align-items:center;gap:12px;margin-bottom:26px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+h2.head{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;
+  line-height:1.1;margin-bottom:14px;
+}
+.lede{color:var(--muted);max-width:56ch;margin-bottom:40px}
+
+/* ─── hero ─────────────────────────────────────────────────── */
+.hero{padding:78px 0 76px;border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;gap:52px}
+@media(min-width:940px){
+  .hero__grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+}
+.hero__name{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(44px,8.5vw,80px);
+  letter-spacing:-.045em;line-height:.94;margin-bottom:20px;
+}
+.hero__name span{display:block;color:var(--muted)}
+.hero__role{
+  font-family:var(--mono);font-size:14px;color:var(--amber);
+  letter-spacing:.02em;margin-bottom:20px;
+}
+.hero__text{color:var(--muted);max-width:46ch;margin-bottom:30px}
+.hero__text strong{color:var(--paper);font-weight:500}
+
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:13px;
+  padding:11px 20px;border:1px solid var(--line);
+  text-decoration:none;border-radius:2px;
+  transition:border-color .18s,background .18s,color .18s;
+}
+.btn:hover,.btn:focus-visible{border-color:var(--amber);color:var(--amber)}
+.btn--solid{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:500}
+.btn--solid:hover,.btn--solid:focus-visible{background:transparent;color:var(--amber)}
+
+/* ─── signature: the rule card ─────────────────────────────── */
+.rule{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:3px;
+  font-family:var(--mono);font-size:13px;line-height:1.85;
+  overflow:hidden;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
+}
+.rule__bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.rule__body{padding:18px 20px;overflow-x:auto}
+.rule__body pre{font-family:var(--mono);white-space:pre;font-size:12.5px;line-height:1.9}
+.k{color:var(--muted)}
+.v{color:var(--paper)}
+.s{color:var(--teal)}
+.n{color:var(--amber)}
+.c{color:#5C6B82}
+
+/* ─── alert console (projects) ─────────────────────────────── */
+.log{border-top:1px solid var(--line)}
+.row{
+  display:grid;gap:6px 20px;
+  padding:26px 4px;border-bottom:1px solid var(--line);
+  transition:background .18s;
+}
+@media(min-width:820px){
+  .row{grid-template-columns:96px 118px 1fr;align-items:start;padding:26px 12px}
+}
+.row:hover{background:var(--panel)}
+.row__id{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+.row__sev{padding-top:2px}
+.sev{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;padding:3px 9px;border-radius:2px;
+  border:1px solid;display:inline-block;white-space:nowrap;
+}
+.sev--flag{color:var(--vermilion);border-color:rgba(222,91,76,.45);background:rgba(222,91,76,.08)}
+.sev--build{color:var(--amber);border-color:rgba(233,161,59,.45);background:rgba(233,161,59,.08)}
+.sev--done{color:var(--teal);border-color:rgba(86,169,160,.4);background:rgba(86,169,160,.08)}
+.row__title{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.015em;margin-bottom:8px}
+.row__title a{text-decoration:none;border-bottom:1px solid var(--line)}
+.row__title a:hover{border-color:var(--amber);color:var(--amber)}
+.row__desc{color:var(--muted);font-size:15px;max-width:64ch;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  border:1px solid var(--line);padding:2px 8px;border-radius:2px;
+}
+.tag--attck{color:var(--amber);border-color:rgba(233,161,59,.3)}
+
+/* ─── capabilities ─────────────────────────────────────────── */
+.caps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+@media(min-width:700px){.caps{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.caps{grid-template-columns:repeat(3,1fr)}}
+.cap{background:var(--ink);padding:24px 22px}
+.cap h3{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:14px;
+}
+.cap ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.cap li{font-size:14.5px;color:var(--paper)}
+.cap li span{color:var(--muted);font-family:var(--mono);font-size:12px;display:block}
+
+/* ─── track (timeline) ─────────────────────────────────────── */
+.track{position:relative;padding-left:26px}
+.track::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.stop{position:relative;padding-bottom:30px}
+.stop:last-child{padding-bottom:0}
+.stop::before{
+  content:"";position:absolute;left:-25px;top:9px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--ink);border:1px solid var(--muted);
+}
+.stop--now::before{background:var(--amber);border-color:var(--amber)}
+.stop__when{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.05em}
+.stop__what{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;margin:2px 0 3px}
+.stop__where{color:var(--muted);font-size:14.5px}
+
+/* ─── certification roadmap ────────────────────────────────── */
+.roadmap{display:flex;gap:14px;flex-wrap:wrap}
+.cert{
+  flex:1 1 200px;background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;padding:20px;
+}
+.cert__state{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;
+}
+.cert__name{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:5px}
+.cert__note{color:var(--muted);font-size:13.5px}
+.cert--next{border-color:rgba(233,161,59,.4)}
+.cert--next .cert__state{color:var(--amber)}
+
+/* ─── contact ──────────────────────────────────────────────── */
+.contact{padding:86px 0 40px}
+.contact h2{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(30px,5vw,50px);letter-spacing:-.035em;line-height:1.05;margin-bottom:22px;
+}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.foot{
+  border-top:1px solid var(--line);margin-top:60px;padding:22px 0 40px;
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+
+/* ─── motion ───────────────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rise.on{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ STATUS BAR ══ -->
+<div class="statusbar">
+  <div class="statusbar__in">
+    <!-- EDIT: your availability line -->
+    <span><span class="dot"></span>Open to alternance &amp; CDI</span>
+    <span class="statusbar__hide">Strasbourg, FR</span>
+    <span class="statusbar__hide">FR · EN · FA</span>
+    <span class="statusbar__spacer" id="clock">--:--:-- UTC</span>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div class="rise">
+      <h1 class="hero__name">Pouyan<span>Khosravi</span></h1>
+      <p class="hero__role">SOC analyst · detection engineering · Strasbourg</p>
+      <p class="hero__text">
+        I build the detections before I get paid to watch them. My lab runs a
+        <strong>Wazuh SIEM</strong> against a live Active Directory domain, where I simulate
+        credential attacks with Impacket and Mimikatz, then write the rules that catch them.
+        Starting a <strong>Mastère Expert en Cybersécurité</strong> at Ynov in alternance —
+        one week at school, two in the company.
+      </p>
+      <div class="btnrow">
+        <a class="btn btn--solid" href="#work">See the work</a>
+        <!-- EDIT: replace with your CV file once uploaded to the repo -->
+        <a class="btn" href="cv.pdf">Download CV</a>
+      </div>
+    </div>
+
+    <!-- signature element: a detection rule that describes me -->
+    <div class="rise" style="transition-delay:.12s">
+      <div class="rule">
+        <div class="rule__bar">
+          <span>analyst-profile.yml</span>
+          <span>sigma</span>
+        </div>
+        <div class="rule__body">
+<pre><span class="c">title</span>: <span class="v">Pouyan Khosravi</span>
+<span class="c">status</span>: <span class="s">available</span>
+<span class="c">description</span>: <span class="v">Junior SOC analyst who writes</span>
+  <span class="v">his own detections and breaks his own lab.</span>
+<span class="c">logsource</span>:
+  <span class="k">location</span>: <span class="v">Strasbourg, FR</span>
+  <span class="k">mobility</span>: <span class="v">FR · LU · BE · NL · DE · UK</span>
+<span class="c">detection</span>:
+  <span class="k">core</span>:
+    - <span class="s">Wazuh</span> <span class="c"># SIEM, custom XML rules</span>
+    - <span class="s">Sigma</span> <span class="c"># detection-as-code</span>
+    - <span class="s">Sysmon</span> <span class="c"># process telemetry</span>
+    - <span class="s">MITRE ATT&amp;CK</span> <span class="c"># mapping</span>
+  <span class="k">supporting</span>:
+    - <span class="s">Active Directory</span>, <span class="s">pfSense</span>
+    - <span class="s">Python</span>, <span class="s">PowerShell</span>
+    - <span class="s">VMware</span>, <span class="s">Proxmox</span>, <span class="s">Docker</span>
+  <span class="k">condition</span>: <span class="v">core and supporting</span>
+<span class="c">level</span>: <span class="n">junior — climbing</span>
+<span class="c">falsepositives</span>:
+  - <span class="v">none known</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ WORK ══ -->
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="eyebrow rise">Selected work</p>
+    <h2 class="head rise">Things I built, broke, and instrumented</h2>
+    <p class="lede rise">
+      Labs and projects, most recent first. Severity tags mark what's live, what's shipping,
+      and what's already delivered.
+    </p>
+
+    <div class="log">
+
+      <article class="row rise">
+        <div class="row__id">PRJ-001</div>
+        <div class="row__sev"><span class="sev sev--build">In progress</span></div>
+        <div>
+          <h3 class="row__title"><!-- EDIT: link the repo --><a href="#">Detection-as-Code pipeline</a></h3>
+          <p class="row__desc">
+            A public repository of Sigma rules with GitHub Actions running validation on every push —
+            lint, schema check, and conversion — so a broken rule never reaches the SIEM.
+            Rules are deployed into my Wazuh lab and tested against real attack traffic.
+          </p>
+          <div class="tags">
+            <span class="tag">Sigma</span><span class="tag">GitHub Actions</span>
+            <span class="tag">YAML</span><span class="tag">CI/CD</span><span class="tag">Wazuh</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
+        <div class="row__id">PRJ-002</div>
+        <div class="row__sev"><span class="sev sev--flag">Flagship</span></div>
+        <div>
+          <h3 class="row__title"><a href="#">Active Directory attack detection lab</a></h3>
+          <p class="row__desc">
+            Windows Server 2022 domain controller with audit GPOs, a Wazuh manager for correlation,
+            and Sysmon agents for process telemetry. I run the attacks myself with Impacket,
+            Mimikatz and PowerShell Empire, then write the rule that catches them and map it to ATT&amp;CK.
+            Alerts feed triage playbooks — account lockout, IP block, ticket.
+          </p>
+          <div class="tags">
+            <span class="tag tag--attck">T1558.004 · AS-REP Roasting · 4768</span>
+            <span class="tag tag--attck">T1003.006 · DCSync · 4662</span>
+            <span class="tag tag--attck">T1558.001 · Golden Ticket · 4769</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
+        <div class="row__id">PRJ-003</div>
+        <div class="row__sev"><span class="sev sev--done">Delivered</span></div>
+        <div>
+          <h3 class="row__title"><a href="#">NaturaCorp — full IS deployment</a></h3>
+          <p class="row__desc">
+            Capstone project: an entire information system built from nothing for a startup, on a
+            150 k€ budget. ESXi hosts, pfSense with five segmented VLANs, AD DS designed on AGDLP
+            with 15 GPOs, an RDS farm, an OpenVPN and Guacamole bastion, Nextcloud in the DMZ,
+            and an Odoo 17 ERP fed by a Python ETL pipeline over XML-RPC.
+          </p>
+          <div class="tags">
+            <span class="tag">VMware ESXi</span><span class="tag">pfSense</span>
+            <span class="tag">AD DS · AGDLP</span><span class="tag">Odoo 17</span>
+            <span class="tag">Python ETL</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
+        <div class="row__id">PRJ-004</div>
+        <div class="row__sev"><span class="sev sev--done">Delivered</span></div>
+        <div>
+          <h3 class="row__title"><a href="#">AssurCorp — infrastructure under pressure</a></h3>
+          <p class="row__desc">
+            A four-phase simulation of an insurance company's infrastructure as it grows: Active Directory,
+            pfSense, VMware, MikroTik with VRRP failover, Zabbix monitoring, forest trusts and multi-site VPN —
+            audited with BloodHound to find the privilege paths I'd left open.
+          </p>
+          <div class="tags">
+            <span class="tag">BloodHound</span><span class="tag">VRRP</span>
+            <span class="tag">Zabbix</span><span class="tag">Forest trust</span><span class="tag">IPsec VPN</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
+        <div class="row__id">PRJ-005</div>
+        <div class="row__sev"><span class="sev sev--done">Delivered</span></div>
+        <div>
+          <h3 class="row__title"><a href="#">IntraCloud — self-hosted services stack</a></h3>
+          <p class="row__desc">
+            A domain controller plus a LAMP host running Nextcloud, osTicket and MyBB, with
+            PowerShell scripts handling scheduled backups and restore testing.
+          </p>
+          <div class="tags">
+            <span class="tag">Windows Server</span><span class="tag">LAMP</span>
+            <span class="tag">PowerShell</span><span class="tag">Nextcloud</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
+        <div class="row__id">PRJ-006</div>
+        <div class="row__sev"><span class="sev sev--done">Delivered</span></div>
+        <div>
+          <h3 class="row__title"><a href="#">EBOX — connected smart storage</a></h3>
+          <p class="row__desc">
+            An ESP32 storage unit publishing sensor state over MQTT — my electronics-and-networks
+            background from the BTS CIEL, and where the interest in what traffic actually looks like started.
+          </p>
+          <div class="tags">
+            <span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">C</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CAPABILITIES ══ -->
+<section class="band" id="skills">
+  <div class="wrap">
+    <p class="eyebrow rise">Capabilities</p>
+    <h2 class="head rise">What I can be handed on day one</h2>
+    <p class="lede rise">Grouped by what I'd actually be doing, not by logo count.</p>
+
+    <div class="caps rise">
+      <div class="cap">
+        <h3>Detection &amp; response</h3>
+        <ul>
+          <li>Wazuh <span>custom XML decoders and rules</span></li>
+          <li>Sigma <span>rule authoring, conversion</span></li>
+          <li>Sysmon <span>process and network telemetry</span></li>
+          <li>MITRE ATT&amp;CK <span>technique mapping, coverage</span></li>
+          <li>Alert triage <span>correlation by user and IP</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Systems</h3>
+        <ul>
+          <li>Active Directory <span>GPO, AGDLP, hardening</span></li>
+          <li>Windows Server 2022 <span>DC, RDS, ADCS basics</span></li>
+          <li>Linux <span>Debian, Ubuntu, hardening</span></li>
+          <li>VMware &amp; Proxmox <span>ESXi, Workstation</span></li>
+          <li>Docker <span>service containers</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Network</h3>
+        <ul>
+          <li>pfSense <span>VLAN segmentation, rules, VPN</span></li>
+          <li>Wireshark <span>capture and traffic analysis</span></li>
+          <li>MikroTik <span>routing, VRRP</span></li>
+          <li>OpenVPN / IPsec <span>site-to-site, remote access</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Offensive practice</h3>
+        <ul>
+          <li>Impacket <span>secretsdump, GetNPUsers, psexec</span></li>
+          <li>Mimikatz <span>ticket and credential attacks</span></li>
+          <li>BloodHound <span>privilege path analysis</span></li>
+          <li>Nessus <span>vulnerability auditing</span></li>
+          <li>TryHackMe · Root-Me <span>regular CTF practice</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Automation</h3>
+        <ul>
+          <li>Python <span>parsing, ETL, tooling</span></li>
+          <li>PowerShell <span>AD administration, backups</span></li>
+          <li>Bash <span>service and lab scripting</span></li>
+          <li>Git &amp; GitHub Actions <span>versioned detections, CI</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Languages</h3>
+        <ul>
+          <li>French <span>native</span></li>
+          <li>Persian <span>native</span></li>
+          <li>English <span>B2–C1, technical working level</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRACK ══ -->
+<section class="band" id="track">
+  <div class="wrap">
+    <p class="eyebrow rise">Track</p>
+    <h2 class="head rise">How I got here</h2>
+    <p class="lede rise">Electronics and networks first, then infrastructure, now defence.</p>
+
+    <div class="track rise">
+      <div class="stop stop--now">
+        <div class="stop__when">2026 — 2028 · in alternance</div>
+        <div class="stop__what">Mastère Expert en Cybersécurité</div>
+        <div class="stop__where">Ynov Campus · 24-month cycle, 1 week school / 2 weeks company</div>
+      </div>
+      <div class="stop">
+        <div class="stop__when">2025 — 2026</div>
+        <div class="stop__what">Bachelor AIS — Administration des Infrastructures et de la Sécurité</div>
+        <div class="stop__where">IRIS Strasbourg · capstone projects AssurCorp and NaturaCorp</div>
+      </div>
+      <div class="stop">
+        <div class="stop__when">2023 — 2025</div>
+        <div class="stop__what">BTS CIEL option B — électronique et réseaux</div>
+        <div class="stop__where">Lycée Heinrich Nessel, Haguenau</div>
+      </div>
+      <div class="stop">
+        <div class="stop__when">2024</div>
+        <div class="stop__what">Internship — EMO</div>
+        <div class="stop__where"><!-- EDIT: one line on what you did there --></div>
+      </div>
+      <div class="stop">
+        <div class="stop__when">2020 — 2023</div>
+        <div class="stop__what">BAC général — Mathematics · AMC</div>
+        <div class="stop__where">Lycée Pilote Innovant International, Poitiers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ══ -->
+<section class="band" id="certs">
+  <div class="wrap">
+    <p class="eyebrow rise">Certification roadmap</p>
+    <h2 class="head rise">Stated plainly: planned, not held</h2>
+    <p class="lede rise">
+      I don't hold these yet. This is the order I'm taking them in and roughly when —
+      posted here so it's checkable.
+    </p>
+
+    <div class="roadmap rise">
+      <div class="cert cert--next">
+        <span class="cert__state">Next · targeting Q4 2026</span>
+        <div class="cert__name">eJPT</div>
+        <p class="cert__note">Entry-level penetration testing. Self-funded, studying alongside the Mastère.</p>
+      </div>
+      <div class="cert">
+        <span class="cert__state">Then</span>
+        <div class="cert__name">CPTS</div>
+        <p class="cert__note">Hack The Box. The step that turns lab practice into a real methodology.</p>
+      </div>
+      <div class="cert">
+        <span class="cert__state">Longer term</span>
+        <div class="cert__name">OSCP</div>
+        <p class="cert__note">The goal. Ideally funded through an employer during the alternance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="rise">Hiring for a SOC?<br>I'd like to talk.</h2>
+    <p class="lede rise">
+      Looking for an alternance or a first analyst role — Strasbourg, the Grand Est, Luxembourg,
+      or remote-friendly teams across the border. I answer fast.
+    </p>
+    <div class="links rise">
+      <!-- EDIT: EMAIL-HERE and YOUR-USERNAME -->
+      <a class="btn btn--solid" href="mailto:EMAIL-HERE">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/pouyan-khosravi" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="foot">
+      <span>© 2026 Pouyan Khosravi</span>
+      <span>Built by hand · hosted on GitHub Pages</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// UTC clock in the status bar — small nod to console time.
+(function(){
+  var el = document.getElementById('clock');
+  if(!el) return;
+  function tick(){
+    var d = new Date();
+    var p = function(n){ return String(n).padStart(2,'0'); };
+    el.textContent = p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())+' UTC';
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// Reveal on scroll.
+(function(){
+  var items = document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('on'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
