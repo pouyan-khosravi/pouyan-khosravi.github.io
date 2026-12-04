@@ -18,6 +18,10 @@
 <meta name="description" content="IT support and systems technician in Strasbourg. Windows Server, Active Directory, pfSense, Linux — plus a public Sigma detection repository. Available immediately.">
 <meta name="author" content="Pouyan Khosravi">
 
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 <!-- Social preview -->
 <meta property="og:title" content="Pouyan Khosravi — IT Support, Systems &amp; Security">
 <meta property="og:description" content="IT support and systems technician in Strasbourg. Windows Server, AD, pfSense, Linux — plus a public Sigma detection repository.">
@@ -355,6 +359,27 @@ h2.head{
     </p>
 
     <div class="log">
+
+      <article class="row rise">
+        <div class="row__id">WR-001</div>
+        <div class="row__sev"><span class="sev sev--done">Writeup</span></div>
+        <div>
+          <h3 class="row__title"><a href="/writeups/cypher-creek/">Cypher Creek — TryHackMe writeup</a></h3>
+          <p class="row__desc">
+            A Linux box owned end to end, written up as a trust-boundary walkthrough: forging a
+            client-side HMAC-signed score to bypass an &ldquo;unwinnable&rdquo; web game, OS command
+            injection for a foothold, lateral movement via a deterministic password generator, and
+            privilege escalation through a root-run maintenance daemon. Each stage ends with remediation
+            and a blue-team detection angle.
+          </p>
+          <div class="tags">
+            <span class="tag tag--attck">T1059 · Command injection</span>
+            <span class="tag">Client-side HMAC bypass</span>
+            <span class="tag">Linux privesc · SUID</span>
+            <span class="tag">TryHackMe</span>
+          </div>
+        </div>
+      </article>
 
       <article class="row rise">
         <div class="row__id">PRJ-001</div>
