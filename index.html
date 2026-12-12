@@ -362,6 +362,29 @@ h2.head{
     <div class="log">
 
       <article class="row rise">
+        <div class="row__id">WR-002</div>
+        <div class="row__sev"><span class="sev sev--done">Writeup</span></div>
+        <div>
+          <h3 class="row__title"><a href="/writeups/silent-night/">Silent Night — TryHackMe forensics writeup</a></h3>
+          <p class="row__desc">
+            A Hard memory-and-network forensics case solved from a Windows memory image and a pcap:
+            Volatility triage to a DLL-sideloading implant, Ghidra reversing of a hijacked
+            VerQueryValueW hiding an XOR token, and decryption of the attacker&rsquo;s HTTPS by
+            factoring a weak RSA-1024 key with Fermat&rsquo;s method. Ends with detections and IOCs.
+          </p>
+          <p style="margin:-2px 0 12px">
+            <a href="/writeups/silent-night/" style="font-family:var(--mono);font-size:12.5px;color:var(--teal);border-bottom:1px solid var(--line)">Read the writeup</a>
+          </p>
+          <div class="tags">
+            <span class="tag tag--attck">T1574.002 · DLL side-loading</span>
+            <span class="tag">Memory forensics · Volatility 3</span>
+            <span class="tag">TLS decryption · weak RSA</span>
+            <span class="tag">TryHackMe</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="row rise">
         <div class="row__id">WR-001</div>
         <div class="row__sev"><span class="sev sev--done">Writeup</span></div>
         <div>
