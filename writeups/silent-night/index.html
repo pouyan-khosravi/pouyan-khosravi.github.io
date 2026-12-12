@@ -296,14 +296,12 @@ code.inl{font-family:var(--mono);font-size:13.5px;color:var(--teal);
     <p class="eyebrow rise">01 · Memory triage</p>
     <h2 class="head rise">Hide everything normal, see what&rsquo;s left</h2>
     <p class="rise">
-      Volatility 3 runs each plugin against the 5.4&nbsp;GB image. Saving output to text files and
-      filtering with <code class="inl">Select-String</code> keeps it readable:
+      One Volatility 3 plugin is enough: <code class="inl">windows.cmdline</code>, filtered to hide every
+      standard Windows path.
     </p>
     <div class="code rise">
       <div class="code__bar"><span>powershell</span><span>volatility 3</span></div>
-      <div class="code__body"><pre>python vol.py -f memory.mem windows.pstree  &gt; pstree.txt
-python vol.py -f memory.mem windows.cmdline &gt; cmdline.txt
-python vol.py -f memory.mem windows.netscan &gt; netscan.txt
+      <div class="code__body"><pre>python vol.py -f memory.mem windows.cmdline &gt; cmdline.txt
 
 <span class="cmt"># drop every standard Windows path</span>
 Select-String -Path cmdline.txt -Pattern "System32","SystemApps","WindowsApps","Program Files" -NotMatch
@@ -315,10 +313,6 @@ Select-String -Path cmdline.txt -Pattern "System32","SystemApps","WindowsApps","
       <code class="inl">FTK Imager</code> is the tool that took the capture. <code class="inl">DepotView.exe</code>
       (PID 8844), running from a user-writable <code class="inl">AppData</code> folder, is the &ldquo;depot
       utility&rdquo; from the brief.
-    </p>
-    <p class="rise">
-      <code class="inl">netscan</code> shows no established outbound connections. The image was taken in the
-      afternoon, before the &ldquo;later that night&rdquo; call home, so the server has to come from the pcap.
     </p>
   </div>
 </section>
@@ -347,17 +341,11 @@ python vol.py -f memory.mem -o out2 windows.dlllist --pid 8844 --dump
       searches the application&rsquo;s own folder first, so a DLL with the same name dropped beside the
       EXE gets loaded into a trusted process. That&rsquo;s <strong>DLL sideloading</strong> (ATT&amp;CK T1574.002).
     </p>
-    <p class="rise">Two more things from memory matter later:</p>
-    <ul class="rise">
-      <li><code class="inl">windows.envars --pid 8844</code> shows <strong><code class="inl">DEPOT_SESSION=CC7F-4E2A-91D3</code></strong>, a variable no standard Windows install sets.</li>
-      <li><code class="inl">windows.malfind</code> finds no injected code, so the secret is <em>data</em>, not shellcode.</li>
-    </ul>
-    <div class="callout rise">
-      <span class="callout__label">Gotcha</span>
-      <p><code class="inl">windows.dumpfiles</code> (an ImageSectionObject copy) opened in Ghidra with zero
-      functions because of missing pages. <code class="inl">windows.dlllist --dump</code> rebuilds the module as
-      it was loaded in memory and reverses cleanly.</p>
-    </div>
+    <p class="rise">
+      One more fact from memory matters later: <code class="inl">windows.envars --pid 8844</code> shows
+      <strong><code class="inl">DEPOT_SESSION=CC7F-4E2A-91D3</code></strong>, a variable no standard Windows
+      install sets. It is the XOR key in the next step.
+    </p>
   </div>
 </section>
 
@@ -524,7 +512,7 @@ d = pow(65537, -1, (p - 1) * (q - 1))
     <h3 class="sub rise">2 &mdash; Check environment variables on suspect processes</h3>
     <p class="rise">
       The key was sitting in <code class="inl">DEPOT_SESSION</code>. <code class="inl">windows.envars</code> is cheap
-      and worth running on every suspect PID. An empty <code class="inl">malfind</code> does not clear a process.
+      and worth running on every suspect PID.
     </p>
 
     <h3 class="sub rise">3 &mdash; TLS_RSA and small keys undo encryption after the fact</h3>
